@@ -1,0 +1,12 @@
+.git/
+.gitignore
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+other/
+.DS_Store
+*.log

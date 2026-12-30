@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoValue — Used Car Price Prediction</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 17h14v-5l-2.4-4.2A2 2 0 0 0 14.86 6.8H9.14a2 2 0 0 0-1.74 1L5 12v5Z"/>
+                        <circle cx="7.5" cy="17" r="1.75"/>
+                        <circle cx="16.5" cy="17" r="1.75"/>
+                        <path d="M5 12h14"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="brand-name">AutoValue</span>
+                    <span class="brand-subtitle">Used Car Valuation Engine</span>
+                </div>
+            </div>
+            <div class="status-badge">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>ML Regression Model</span>
+            </div>
+        </header>
+
+        <main class="container">
+            <section class="hero">
+                <p class="eyebrow">Instant Market Estimate</p>
+                <h1>Car Price Prediction</h1>
+                <p class="hero-copy">
+                    Enter your vehicle specifications below to generate an estimated resale price powered by our trained linear regression pipeline.
+                </p>
+            </section>
+
+            <section class="workspace-grid">
+                <div class="card form-card">
+                    <div class="card-header">
+                        <h2>Vehicle Details</h2>
+                        <p>All fields are required for an accurate valuation.</p>
+                    </div>
+
+                    <form id="predict-form" class="predict-form" action="/predict" method="post">
+                        <div class="form-group form-group-full">
+                            <label for="name">Car Name / Model</label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                list="car-name-suggestions"
+                                placeholder="e.g. Mahindra Jeep CL550 MDI or Hyundai Santro Xing"
+                                autocomplete="off"
+                                required
+                            >
+                            <datalist id="car-name-suggestions">
+                                <option value="Audi A3 Cabriolet"></option>
+                                <option value="Audi A4 1.8"></option>
+                                <option value="Audi A4 2.0"></option>
+                                <option value="Audi A6 2.0"></option>
+                                <option value="Audi A8"></option>
+                                <option value="Audi Q3 2.0"></option>
+                                <option value="Audi Q5 2.0"></option>
+                                <option value="Audi Q7"></option>
+                                <option value="BMW 3 Series"></option>
+                                <option value="BMW 5 Series"></option>
+                                <option value="BMW 7 Series"></option>
+                                <option value="BMW X1"></option>
+                                <option value="BMW X1 sDrive20d"></option>
+                                <option value="BMW X1 xDrive20d"></option>
+                                <option value="Chevrolet Beat"></option>
+                                <option value="Chevrolet Beat Diesel"></option>
+                                <option value="Chevrolet Beat LS"></option>
+                                <option value="Chevrolet Beat LT"></option>
+                                <option value="Chevrolet Beat PS"></option>
+                                <option value="Chevrolet Cruze LTZ"></option>
+                                <option value="Chevrolet Enjoy"></option>
+                                <option value="Chevrolet Enjoy 1.4"></option>
+                                <option value="Chevrolet Sail 1.2"></option>
+                                <option value="Chevrolet Sail UVA"></option>
+                                <option value="Chevrolet Spark"></option>
+                                <option value="Chevrolet Spark 1.0"></option>
+                                <option value="Chevrolet Spark LS"></option>
+                                <option value="Chevrolet Spark LT"></option>
+                                <option value="Chevrolet Tavera LS"></option>
+                                <option value="Chevrolet Tavera Neo"></option>
+                                <option value="Datsun GO T"></option>
+                                <option value="Datsun Go Plus"></option>
+                                <option value="Datsun Redi GO"></option>
+                                <option value="Fiat Linea Emotion"></option>
+                                <option value="Fiat Petra ELX"></option>
+                                <option value="Fiat Punto Emotion"></option>
+                                <option value="Force Motors Force"></option>
+                                <option value="Force Motors One"></option>
+                                <option value="Ford EcoSport"></option>
+                                <option value="Ford EcoSport Ambiente"></option>
+                                <option value="Ford EcoSport Titanium"></option>
+                                <option value="Ford EcoSport Trend"></option>
+                                <option value="Ford Endeavor 4x4"></option>
+                                <option value="Ford Fiesta"></option>
+                                <option value="Ford Fiesta SXi"></option>
+                                <option value="Ford Figo"></option>
+                                <option value="Ford Figo Diesel"></option>
+                                <option value="Ford Figo Duratorq"></option>
+                                <option value="Ford Figo Petrol"></option>
+                                <option value="Ford Fusion 1.4"></option>
+                                <option value="Ford Ikon 1.3"></option>
+                                <option value="Ford Ikon 1.6"></option>
+                                <option value="Hindustan Motors Ambassador"></option>
+                                <option value="Honda Accord"></option>
+                                <option value="Honda Amaze"></option>
+                                <option value="Honda Amaze 1.2"></option>
+                                <option value="Honda Amaze 1.5"></option>
+                                <option value="Honda Brio"></option>
+                                <option value="Honda Brio V"></option>
+                                <option value="Honda Brio VX"></option>
+                                <option value="Honda City"></option>
+                                <option value="Honda City 1.5"></option>
+                                <option value="Honda City SV"></option>
+                                <option value="Honda City VX"></option>
+                                <option value="Honda City ZX"></option>
+                                <option value="Honda Jazz S"></option>
+                                <option value="Honda Jazz VX"></option>
+                                <option value="Honda Mobilio"></option>
+                                <option value="Honda Mobilio S"></option>
+                                <option value="Honda WR V"></option>
+                                <option value="Hyundai Accent"></option>
+                                <option value="Hyundai Accent Executive"></option>
+                                <option value="Hyundai Accent GLE"></option>
+                                <option value="Hyundai Accent GLX"></option>
+                                <option value="Hyundai Creta"></option>
+                                <option value="Hyundai Creta 1.6"></option>
+                                <option value="Hyundai Elantra 1.8"></option>
+                                <option value="Hyundai Elantra SX"></option>
+                                <option value="Hyundai Elite i20"></option>
+                                <option value="Hyundai Eon"></option>
+                                <option value="Hyundai Eon D"></option>
+                                <option value="Hyundai Eon Era"></option>
+                                <option value="Hyundai Eon Magna"></option>
+                                <option value="Hyundai Eon Sportz"></option>
+                                <option value="Hyundai Fluidic Verna"></option>
+                                <option value="Hyundai Getz"></option>
+                                <option value="Hyundai Getz GLE"></option>
+                                <option value="Hyundai Getz Prime"></option>
+                                <option value="Hyundai Grand i10"></option>
+                                <option value="Hyundai Santro"></option>
+                                <option value="Hyundai Santro AE"></option>
+                                <option value="Hyundai Santro Xing"></option>
+                                <option value="Hyundai Sonata Transform"></option>
+                                <option value="Hyundai Verna"></option>
+                                <option value="Hyundai Verna 1.4"></option>
+                                <option value="Hyundai Verna 1.6"></option>
+                                <option value="Hyundai Verna Fluidic"></option>
+                                <option value="Hyundai Verna Transform"></option>
+                                <option value="Hyundai Verna VGT"></option>
+                                <option value="Hyundai Xcent Base"></option>
+                                <option value="Hyundai Xcent SX"></option>
+                                <option value="Hyundai i10"></option>
+                                <option value="Hyundai i10 Era"></option>
+                                <option value="Hyundai i10 Magna"></option>
+                                <option value="Hyundai i10 Sportz"></option>
+                                <option value="Hyundai i20"></option>
+                                <option value="Hyundai i20 Active"></option>
+                                <option value="Hyundai i20 Asta"></option>
+                                <option value="Hyundai i20 Magna"></option>
+                                <option value="Hyundai i20 Select"></option>
+                                <option value="Hyundai i20 Sportz"></option>
+                                <option value="Jaguar XE XE"></option>
+                                <option value="Jaguar XF 2.2"></option>
+                                <option value="Jeep Wrangler Unlimited"></option>
+                                <option value="Land Rover Freelander"></option>
+                                <option value="Mahindra Bolero DI"></option>
+                                <option value="Mahindra Bolero Power"></option>
+                                <option value="Mahindra Bolero SLE"></option>
+                                <option value="Mahindra Jeep CL550"></option>
+                                <option value="Mahindra Jeep MM"></option>
+                                <option value="Mahindra KUV100"></option>
+                                <option value="Mahindra KUV100 K8"></option>
+                                <option value="Mahindra Logan"></option>
+                                <option value="Mahindra Logan Diesel"></option>
+                                <option value="Mahindra Quanto C4"></option>
+                                <option value="Mahindra Quanto C8"></option>
+                                <option value="Mahindra Scorpio"></option>
+                                <option value="Mahindra Scorpio 2.6"></option>
+                                <option value="Mahindra Scorpio LX"></option>
+                                <option value="Mahindra Scorpio S10"></option>
+                                <option value="Mahindra Scorpio S4"></option>
+                                <option value="Mahindra Scorpio SLE"></option>
+                                <option value="Mahindra Scorpio SLX"></option>
+                                <option value="Mahindra Scorpio VLX"></option>
+                                <option value="Mahindra Scorpio Vlx"></option>
+                                <option value="Mahindra Scorpio W"></option>
+                                <option value="Mahindra TUV300 T4"></option>
+                                <option value="Mahindra TUV300 T8"></option>
+                                <option value="Mahindra Thar CRDe"></option>
+                                <option value="Mahindra XUV500"></option>
+                                <option value="Mahindra XUV500 W10"></option>
+                                <option value="Mahindra XUV500 W6"></option>
+                                <option value="Mahindra XUV500 W8"></option>
+                                <option value="Mahindra Xylo D2"></option>
+                                <option value="Mahindra Xylo E4"></option>
+                                <option value="Mahindra Xylo E8"></option>
+                                <option value="Maruti Suzuki 800"></option>
+                                <option value="Maruti Suzuki A"></option>
+                                <option value="Maruti Suzuki Alto"></option>
+                                <option value="Maruti Suzuki Baleno"></option>
+                                <option value="Maruti Suzuki Celerio"></option>
+                                <option value="Maruti Suzuki Ciaz"></option>
+                                <option value="Maruti Suzuki Dzire"></option>
+                                <option value="Maruti Suzuki Eeco"></option>
+                                <option value="Maruti Suzuki Ertiga"></option>
+                                <option value="Maruti Suzuki Esteem"></option>
+                                <option value="Maruti Suzuki Estilo"></option>
+                                <option value="Maruti Suzuki Maruti"></option>
+                                <option value="Maruti Suzuki Omni"></option>
+                                <option value="Maruti Suzuki Ritz"></option>
+                                <option value="Maruti Suzuki S"></option>
+                                <option value="Maruti Suzuki SX4"></option>
+                                <option value="Maruti Suzuki Stingray"></option>
+                                <option value="Maruti Suzuki Swift"></option>
+                                <option value="Maruti Suzuki Versa"></option>
+                                <option value="Maruti Suzuki Vitara"></option>
+                                <option value="Maruti Suzuki Wagon"></option>
+                                <option value="Maruti Suzuki Zen"></option>
+                                <option value="Mercedes Benz A"></option>
+                                <option value="Mercedes Benz B"></option>
+                                <option value="Mercedes Benz C"></option>
+                                <option value="Mercedes Benz GLA"></option>
+                                <option value="Mini Cooper S"></option>
+                                <option value="Mitsubishi Lancer 1.8"></option>
+                                <option value="Mitsubishi Pajero Sport"></option>
+                                <option value="Nissan Micra XL"></option>
+                                <option value="Nissan Micra XV"></option>
+                                <option value="Nissan Sunny"></option>
+                                <option value="Nissan Sunny XL"></option>
+                                <option value="Nissan Terrano XL"></option>
+                                <option value="Nissan X Trail"></option>
+                                <option value="Renault Duster"></option>
+                                <option value="Renault Duster 110"></option>
+                                <option value="Renault Duster 110PS"></option>
+                                <option value="Renault Duster 85"></option>
+                                <option value="Renault Duster 85PS"></option>
+                                <option value="Renault Duster RxL"></option>
+                                <option value="Renault Kwid"></option>
+                                <option value="Renault Kwid 1.0"></option>
+                                <option value="Renault Kwid RXT"></option>
+                                <option value="Renault Lodgy 85"></option>
+                                <option value="Renault Scala RxL"></option>
+                                <option value="Skoda Fabia"></option>
+                                <option value="Skoda Fabia 1.2L"></option>
+                                <option value="Skoda Fabia Classic"></option>
+                                <option value="Skoda Laura"></option>
+                                <option value="Skoda Octavia Classic"></option>
+                                <option value="Skoda Rapid Elegance"></option>
+                                <option value="Skoda Superb 1.8"></option>
+                                <option value="Skoda Yeti Ambition"></option>
+                                <option value="Tata Aria Pleasure"></option>
+                                <option value="Tata Bolt XM"></option>
+                                <option value="Tata Indica"></option>
+                                <option value="Tata Indica V2"></option>
+                                <option value="Tata Indica eV2"></option>
+                                <option value="Tata Indigo CS"></option>
+                                <option value="Tata Indigo LS"></option>
+                                <option value="Tata Indigo LX"></option>
+                                <option value="Tata Indigo Marina"></option>
+                                <option value="Tata Indigo eCS"></option>
+                                <option value="Tata Manza"></option>
+                                <option value="Tata Manza Aqua"></option>
+                                <option value="Tata Manza Aura"></option>
+                                <option value="Tata Manza ELAN"></option>
+                                <option value="Tata Nano"></option>
+                                <option value="Tata Nano Cx"></option>
+                                <option value="Tata Nano GenX"></option>
+                                <option value="Tata Nano LX"></option>
+                                <option value="Tata Nano Lx"></option>
+                                <option value="Tata Sumo Gold"></option>
+                                <option value="Tata Sumo Grande"></option>
+                                <option value="Tata Sumo Victa"></option>
+                                <option value="Tata Tiago Revotorq"></option>
+                                <option value="Tata Tiago Revotron"></option>
+                                <option value="Tata Tigor Revotron"></option>
+                                <option value="Tata Venture EX"></option>
+                                <option value="Tata Vista Quadrajet"></option>
+                                <option value="Tata Zest Quadrajet"></option>
+                                <option value="Tata Zest XE"></option>
+                                <option value="Tata Zest XM"></option>
+                                <option value="Toyota Corolla"></option>
+                                <option value="Toyota Corolla Altis"></option>
+                                <option value="Toyota Corolla H2"></option>
+                                <option value="Toyota Etios"></option>
+                                <option value="Toyota Etios G"></option>
+                                <option value="Toyota Etios GD"></option>
+                                <option value="Toyota Etios Liva"></option>
+                                <option value="Toyota Fortuner"></option>
+                                <option value="Toyota Fortuner 3.0"></option>
+                                <option value="Toyota Innova 2.0"></option>
+                                <option value="Toyota Innova 2.5"></option>
+                                <option value="Toyota Qualis"></option>
+                                <option value="Volkswagen Jetta Comfortline"></option>
+                                <option value="Volkswagen Jetta Highline"></option>
+                                <option value="Volkswagen Passat Diesel"></option>
+                                <option value="Volkswagen Polo"></option>
+                                <option value="Volkswagen Polo Comfortline"></option>
+                                <option value="Volkswagen Polo Highline"></option>
+                                <option value="Volkswagen Polo Highline1.2L"></option>
+                                <option value="Volkswagen Polo Trendline"></option>
+                                <option value="Volkswagen Vento Comfortline"></option>
+                                <option value="Volkswagen Vento Highline"></option>
+                                <option value="Volkswagen Vento Konekt"></option>
+                                <option value="Volvo S80 Summum"></option>
+                            </datalist>
+                            <span class="field-hint">Choose from all 254 supported models or enter a full model name.</span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="company">Company / Manufacturer</label>
+                                <select id="company" name="company" required>
+                                    <option value="" disabled selected>Select manufacturer</option>
+                                    <option value="Audi">Audi</option>
+                                    <option value="BMW">BMW</option>
+                                    <option value="Chevrolet">Chevrolet</option>
+                                    <option value="Datsun">Datsun</option>
+                                    <option value="Fiat">Fiat</option>
+                                    <option value="Force">Force</option>
+                                    <option value="Ford">Ford</option>
+                                    <option value="Hindustan">Hindustan</option>
+                                    <option value="Honda">Honda</option>
+                                    <option value="Hyundai">Hyundai</option>
+                                    <option value="Jaguar">Jaguar</option>
+                                    <option value="Jeep">Jeep</option>
+                                    <option value="Land">Land</option>
+                                    <option value="Mahindra">Mahindra</option>
+                                    <option value="Maruti">Maruti</option>
+                                    <option value="Mercedes">Mercedes</option>
+                                    <option value="Mini">Mini</option>
+                                    <option value="Mitsubishi">Mitsubishi</option>
+                                    <option value="Nissan">Nissan</option>
+                                    <option value="Renault">Renault</option>
+                                    <option value="Skoda">Skoda</option>
+                                    <option value="Tata">Tata</option>
+                                    <option value="Toyota">Toyota</option>
+                                    <option value="Volkswagen">Volkswagen</option>
+                                    <option value="Volvo">Volvo</option>
+                                </select>
+                                <span id="company-hint" class="field-hint">Auto-selected when a car model is chosen.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fuel_type">Fuel Type</label>
+                                <select id="fuel_type" name="fuel_type" required>
+                                    <option value="" disabled selected>Select fuel type</option>
+                                    <option value="Petrol">Petrol</option>
+                                    <option value="Diesel">Diesel</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="year">Year of Manufacture</label>
+                                <input
+                                    type="number"
+                                    id="year"
+                                    name="year"
+                                    min="1950"
+                                    max="2026"
+                                    step="1"
+                                    placeholder="e.g. 2016"
+                                    required
+                                >
+                                <span class="field-hint">Valid range: 1950 – 2026</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="kms_driven">Kilometers Driven</label>
+                                <input
+                                    type="number"
+                                    id="kms_driven"
+                                    name="kms_driven"
+                                    min="0"
+                                    max="1000000"
+                                    step="1"
+                                    placeholder="e.g. 45000"
+                                    required
+                                >
+                                <span class="field-hint">Valid range: 0 – 1,000,000 km</span>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="predict-btn" class="btn-primary">
+                                <span>Predict Price</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14"/>
+                                    <path d="m12 5 7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <aside class="side-column">
+                    <div class="card result-card">
+                        <div class="result-header">
+                            <span class="result-kicker">Valuation Output</span>
+                            <h2>Predicted Price:</h2>
+                        </div>
+
+                        <div class="result-display">
+                            <p id="prediction-result" class="prediction-value">{{prediction}}</p>
+                            <span class="result-caption">Estimated market value (INR)</span>
+                        </div>
+
+                        <div id="prediction-status" class="result-meta">
+                            Submit vehicle details on the left to compute an estimate via <code>POST /predict</code>.
+                        </div>
+                    </div>
+
+                    <div class="card info-card">
+                        <h3>Valuation Factors</h3>
+                        <ul class="factor-list">
+                            <li>
+                                <span class="factor-label">Model &amp; Brand</span>
+                                <span class="factor-desc">One-hot encoded vehicle &amp; manufacturer baseline</span>
+                            </li>
+                            <li>
+                                <span class="factor-label">Age &amp; Usage</span>
+                                <span class="factor-desc">Manufacture year and total odometer reading</span>
+                            </li>
+                            <li>
+                                <span class="factor-label">Fuel Variant</span>
+                                <span class="factor-desc">Petrol or Diesel market demand</span>
+                            </li>
+                        </ul>
+                    </div>
+                </aside>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Used Car Price Prediction &middot; FastAPI &amp; Scikit-Learn</p>
+        </footer>
+    </div>
+
+    <script src="index.js" defer></script>
+</body>
+</html>
